@@ -1,6 +1,6 @@
 ---
 title: "Prava nosilaca podataka"
-redoslijed: 5
+redoslijed: 4
 tip: "stranica"
 opis: "Kratko o pravima koja imate i kako ih ostvariti."
 ---
