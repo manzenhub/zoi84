@@ -118,8 +118,26 @@ ${bio.map((p) => `      <p class="bio">${esc(p)}</p>`).join("\n")}
   </div>
 `;
   });
-  cfg.addFilter("uprClanovi", (list, lang = "bs") => (list || []).filter((c) => c && c.ime).map((c) =>
-    `      <li><b>${esc(c.ime)}</b><span>${esc((lang === "en" && c.funkcija_en) || c.funkcija || "")}</span></li>\n`).join(""));
+  cfg.addFilter("uprGrupe", (grupe, lang = "bs") => (grupe || []).filter((g) => g && (g.clanovi || []).some((c) => c && c.ime)).map((g) => {
+    const en = lang === "en";
+    const li = (g.clanovi || []).filter((c) => c && c.ime).map((c) => `      <li><b>${esc(c.ime)}</b><span>${esc((en && c.funkcija_en) || c.funkcija || "")}</span></li>`).join("\n");
+    return `  <div class="tgrp">\n    <h4>${esc((en && g.naziv_en) || g.naziv || "")}</h4>\n    <ul>\n${li}\n    </ul>\n  </div>\n`;
+  }).join(""));
+
+  // --- zaštita ličnih podataka ---
+  cfg.addFilter("bsDatum", (d) => bsDate(d));
+  // široke tabele u dokumentima: omotač koji se skrola vodoravno na mobitelu
+  cfg.addFilter("tables", (html) => String(html || "").replace(/<table/g, '<div class="tw"><table').replace(/<\/table>/g, "</table></div>"));
+  cfg.addFilter("privItems", (items) => [...(items || [])].sort((a, b) => (a.data.redoslijed || 99) - (b.data.redoslijed || 99)).map((i, n) => {
+    const d = i.data, num = String(n + 1).padStart(2, "0");
+    const txt = `<span class="dt"><b>${esc(d.title)}</b>${d.opis ? `<small>${esc(d.opis)}</small>` : ""}</span>`;
+    if (d.tip === "uskoro") return `<li class="doc"><div class="a"><span class="ico n">${num}</span>${txt}<span class="soon">U pripremi</span></div></li>`;
+    if (d.tip === "fajl") {
+      const typ = extOf(d.fajl, "PDF"), size = sizeOf(d.fajl, "");
+      return `<li class="doc"><a href="${esc(fileUrl(d.fajl))}" data-dl target="_blank" rel="noopener"><span class="ico">${esc(typ)}</span><span class="dt"><b>${esc(d.title)}</b><small>${esc(d.opis || "")}${d.opis ? " · " : ""}${esc(typ)}${size ? " · " + esc(size) : ""}</small></span><span class="dlb" aria-hidden="true">${DL}</span></a></li>`;
+    }
+    return `<li class="doc"><a href="${i.page.fileSlug}.html"><span class="ico n">${num}</span>${txt}<span class="dlb" aria-hidden="true">${AR}</span></a></li>`;
+  }).join(""));
 
   // statični fajlovi
   for (const d of ["img", "js", "models", "uploads", "logo-src.svg", ".htaccess", "robots.txt", "_redirects"]) cfg.addPassthroughCopy("src/" + d);

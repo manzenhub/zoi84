@@ -21,6 +21,7 @@ Konkursi se sami prebacuju u „Zatvorene“ kad prođe rok za prijave.
 | `src/dokumenti/*.md` | dokumenti; kategorije su u `src/_data/kategorije.json` |
 | `src/ulaganja/*.md` | kapitalna ulaganja na stranici O nama (BS + EN) |
 | `src/_data/uprava.json` | direktor i rukovodstvo na stranici O nama (BS + EN) |
+| `src/privatnost/*.md` | stranica Zaštita ličnih podataka i njene podstranice (link u footeru) |
 | `src/uploads/` | fajlovi koji se uploadaju kroz CMS |
 | `src/*.njk` | stranice (BS i `-en` verzije) |
 | `eleventy.config.js` | kako se podaci pretvaraju u kartice i liste |

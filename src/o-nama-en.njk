@@ -376,6 +376,13 @@ body.navleave .brand{animation:navOut .45s ease forwards}
 /* paralaksa glavnog banera */
 .hero .slide picture{will-change:transform;transform:translate3d(0,var(--px,0px),0)}
 @media(prefers-reduced-motion:reduce){.hero .slide picture{transform:none}}
+
+/* organi upravljanja: grupe (izvršni direktori, nadzorni odbor, odbor za reviziju) */
+.tgrp+.tgrp{margin-top:calc(80*var(--u))}
+.tgrp h4{margin:0 0 calc(22*var(--u));font:600 13px 'Poppins';letter-spacing:.18em;text-transform:uppercase;color:var(--mg)}
+.tgrp ul{border-bottom:1px solid #D6D6D6}
+.tlist .tgrp li:nth-last-child(-n+2){border-bottom:0}
+@media(max-width:900px){.tgrp+.tgrp{margin-top:44px}.tgrp h4{margin-bottom:12px}}
 </style>
 </head>
 <body class="intro">
@@ -469,11 +476,9 @@ body.navleave .brand{animation:navOut .45s ease forwards}
 </section>
 
 <section class="upr" id="uprava">
-  <div class="head"><div><p class="over">Management</p><h2 class="h">Leadership</h2></div></div>
+  <div class="head"><div><p class="over">Management</p><h2 class="h">Governance</h2></div></div>
 {% endraw %}{{ uprava | uprDirektor("en") | safe }}{% raw %}  <div class="tlist">
-    <ul>
-{% endraw %}{{ uprava.clanovi | uprClanovi("en") | safe }}{% raw %}    </ul>
-  </div>
+{% endraw %}{{ uprava.grupe | uprGrupe("en") | safe }}{% raw %}</div>
 </section>
 
 <section class="cta">
@@ -505,7 +510,7 @@ body.navleave .brand{animation:navOut .45s ease forwards}
       <a href="https://www.youtube.com/channel/UC6n0Kcd6Ip3v-0Ez6NFuIew" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2l5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg></a>
     </div></div>
   </div>
-  <div class="fbot"><span>© 2026 KJP ZOI'84 Olympic Centre Sarajevo d.o.o.</span><nav aria-label="Legal pages"><a href="#">Privacy</a><span>·</span><a href="#">Cookies</a><span>·</span><a href="#">Accessibility</a></nav><span>Design and development: MANZEN</span></div>
+  <div class="fbot"><span>© 2026 KJP ZOI'84 Olympic Centre Sarajevo d.o.o.</span><nav aria-label="Legal pages"><a href="zastita-podataka.html" hreflang="bs">Personal data protection (in Bosnian)</a></nav><span>Design and development: MANZEN</span></div>
 </footer>
 </div>
 

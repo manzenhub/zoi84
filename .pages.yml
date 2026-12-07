@@ -140,6 +140,35 @@ content:
       - { name: opis_en, label: Opis (engleski), type: text }
       - { name: redoslijed, label: Redoslijed unutar iste godine, type: number, description: "Neobavezno. Manji broj ide prvi." }
 
+  - name: privatnost
+    label: Zaštita ličnih podataka
+    type: collection
+    path: src/privatnost
+    filename: "{primary}.md"
+    view:
+      fields: [title, tip, redoslijed]
+      primary: title
+      sort: [redoslijed]
+      default:
+        sort: redoslijed
+        order: asc
+    fields:
+      - { name: title, label: Naziv dokumenta, type: string, required: true }
+      - { name: redoslijed, label: Redoslijed u listi, type: number }
+      - name: tip
+        label: Vrsta
+        type: select
+        default: stranica
+        options:
+          values:
+            - { value: stranica, label: Tekst na stranici }
+            - { value: fajl, label: Fajl za preuzimanje }
+            - { value: uskoro, label: U pripremi (bez linka) }
+      - { name: opis, label: Kratak opis (u listi), type: string }
+      - { name: datum, label: Datum objavljivanja (neobavezno), type: date }
+      - { name: fajl, label: Fajl (samo za vrstu "Fajl za preuzimanje"), type: file }
+      - { name: body, label: Tekst dokumenta, type: rich-text }
+
   - name: uprava
     label: Uprava
     type: file
@@ -156,11 +185,19 @@ content:
           - { name: foto, label: Fotografija, type: image }
           - { name: bio, label: Biografija, type: text, description: "Prazan red između paragrafa pravi novi paragraf." }
           - { name: bio_en, label: Biografija (engleski), type: text }
-      - name: clanovi
-        label: Rukovodstvo (lista ispod direktora)
+      - name: grupe
+        label: Organi upravljanja (grupe ispod direktora)
+        description: "Npr. Izvršni direktori, Nadzorni odbor, Odbor za reviziju."
         type: object
         list: true
         fields:
-          - { name: ime, label: Ime i prezime, type: string }
-          - { name: funkcija, label: Funkcija, type: string }
-          - { name: funkcija_en, label: Funkcija (engleski), type: string }
+          - { name: naziv, label: Naziv grupe, type: string }
+          - { name: naziv_en, label: Naziv grupe (engleski), type: string }
+          - name: clanovi
+            label: Članovi
+            type: object
+            list: true
+            fields:
+              - { name: ime, label: Ime i prezime, type: string }
+              - { name: funkcija, label: Funkcija, type: string }
+              - { name: funkcija_en, label: Funkcija (engleski), type: string }
