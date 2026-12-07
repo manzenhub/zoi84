@@ -88,7 +88,7 @@ export default function (cfg) {
     return `
     <section class="dsec" id="${c.id}">
       <div class="dsh"><h2>${esc(c.naziv)}</h2><p>${esc(c.opis || "")}</p></div>
-      <ul class="dlist">${rows}</ul>
+      ${rows ? `<ul class="dlist">${rows}</ul>` : `<p class="dempty">Trenutno nema objavljenih dokumenata u ovoj kategoriji.</p>`}
     </section>`;
   }).join(""));
 

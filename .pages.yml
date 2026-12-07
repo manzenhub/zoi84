@@ -97,9 +97,13 @@ content:
           values:
             - { value: akti, label: Statut i opći akti }
             - { value: odluke, label: Odluke i rješenja }
-            - { value: izvjestaji, label: Izvještaji }
-            - { value: planovi, label: Planovi i programi }
+            - { value: sjednice, label: Sjednice organa upravljanja }
+            - { value: izvjestaji, label: Izvještaji o radu }
+            - { value: planovi, label: Planovi i finansijski planovi }
+            - { value: revizija, label: Revizorski izvještaji }
+            - { value: naknade, label: Izvještaji o naknadama }
             - { value: nabavke, label: Javne nabavke }
+            - { value: misljenja, label: Zastupnička pitanja i mišljenja }
             - { value: cjenovnici, label: Cjenovnici }
             - { value: pristup, label: Pristup informacijama }
       - { name: date, label: Datum, type: date, required: true }

@@ -2,27 +2,47 @@
   {
     "id": "akti",
     "naziv": "Statut i opći akti",
-    "opis": "Osnivački akti, pravilnici i poslovnici o radu preduzeća."
+    "opis": "Statut, osnivački akti, pravilnici i drugi opći akti preduzeća."
   },
   {
     "id": "odluke",
     "naziv": "Odluke i rješenja",
-    "opis": "Odluke organa upravljanja i rješenja o imenovanjima."
+    "opis": "Odluke organa upravljanja i drugi akti koji imaju karakter općeg akta."
+  },
+  {
+    "id": "sjednice",
+    "naziv": "Sjednice organa upravljanja",
+    "opis": "Informacije o sjednicama Skupštine, Nadzornog odbora i drugih organa, s dnevnim redom."
   },
   {
     "id": "izvjestaji",
-    "naziv": "Izvještaji",
-    "opis": "Izvještaji o poslovanju, finansijski i revizorski izvještaji."
+    "naziv": "Izvještaji o radu",
+    "opis": "Izvještaji o radu i poslovanju preduzeća."
   },
   {
     "id": "planovi",
-    "naziv": "Planovi i programi",
-    "opis": "Planovi poslovanja, ulaganja i javnih nabavki."
+    "naziv": "Planovi i finansijski planovi",
+    "opis": "Planovi poslovanja, finansijski planovi i planovi ulaganja."
+  },
+  {
+    "id": "revizija",
+    "naziv": "Revizorski izvještaji",
+    "opis": "Izvještaji revizorskih kuća o poslovanju preduzeća."
+  },
+  {
+    "id": "naknade",
+    "naziv": "Izvještaji o naknadama",
+    "opis": "Kvartalni zbirni izvještaji o isplaćenim novčanim naknadama zaposlenima, po vrsti naknade i ukupnom iznosu."
   },
   {
     "id": "nabavke",
     "naziv": "Javne nabavke",
-    "opis": "Obavještenja, odluke o izboru i poništenju postupaka nabavke."
+    "opis": "Plan nabavki, obavještenja, odluke i drugi akti u postupcima javnih nabavki."
+  },
+  {
+    "id": "misljenja",
+    "naziv": "Zastupnička pitanja i mišljenja",
+    "opis": "Odgovori na pitanja zastupnika i vijećnika te mišljenja o značajnim pitanjima iz djelokruga rada."
   },
   {
     "id": "cjenovnici",
@@ -32,6 +52,6 @@
   {
     "id": "pristup",
     "naziv": "Pristup informacijama",
-    "opis": "Dokumenti u skladu sa Zakonom o slobodi pristupa informacijama."
+    "opis": "Vodič i obrazac zahtjeva u skladu sa Zakonom o slobodi pristupa informacijama."
   }
 ]
