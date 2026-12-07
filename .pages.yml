@@ -185,19 +185,24 @@ content:
           - { name: foto, label: Fotografija, type: image }
           - { name: bio, label: Biografija, type: text, description: "Prazan red između paragrafa pravi novi paragraf." }
           - { name: bio_en, label: Biografija (engleski), type: text }
-      - name: grupe
-        label: Organi upravljanja (grupe ispod direktora)
-        description: "Npr. Izvršni direktori, Nadzorni odbor, Odbor za reviziju."
+      - name: shema
+        label: Organizaciona shema (razine odozgo prema dolje)
+        description: "Svaka razina je jedan red sheme, npr. Skupština → Nadzorni odbor i Odbor za reviziju → Uprava → organizacione jedinice."
         type: object
         list: true
         fields:
-          - { name: naziv, label: Naziv grupe, type: string }
-          - { name: naziv_en, label: Naziv grupe (engleski), type: string }
-          - name: clanovi
-            label: Članovi
+          - name: tijela
+            label: Tijela u ovoj razini
             type: object
             list: true
             fields:
-              - { name: ime, label: Ime i prezime, type: string }
-              - { name: funkcija, label: Funkcija, type: string }
-              - { name: funkcija_en, label: Funkcija (engleski), type: string }
+              - { name: naziv, label: Naziv tijela, type: string }
+              - { name: naziv_en, label: Naziv tijela (engleski), type: string }
+              - name: clanovi
+                label: Članovi
+                type: object
+                list: true
+                fields:
+                  - { name: ime, label: Ime i prezime, type: string }
+                  - { name: funkcija, label: Funkcija, type: string }
+                  - { name: funkcija_en, label: Funkcija (engleski), type: string }

@@ -383,6 +383,29 @@ body.navleave .brand{animation:navOut .45s ease forwards}
 .tgrp ul{border-bottom:1px solid #D6D6D6}
 .tlist .tgrp li:nth-last-child(-n+2){border-bottom:0}
 @media(max-width:900px){.tgrp+.tgrp{margin-top:44px}.tgrp h4{margin-bottom:12px}}
+
+/* organizaciona shema: razine povezane linijom, u svakoj razini kutije s imenima */
+.osh{margin-top:calc(110*var(--u));display:flex;flex-direction:column;gap:calc(56*var(--u))}
+.olvl{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:calc(30*var(--u));max-width:calc(1100*var(--u))}
+.olvl[style*="--n:1"]{max-width:calc(535*var(--u))}
+.olvl+.olvl::before{content:'';position:absolute;left:calc(30*var(--u));top:calc(-56*var(--u));height:calc(56*var(--u));width:1.5px;background:var(--or)}
+.obox{background:#fff;padding:calc(30*var(--u)) calc(34*var(--u));border-top:3px solid var(--or)}
+.obox.top{background:var(--bk);border-top-color:var(--bk)}
+.obox.top h4{color:#fff;margin:0}
+.obox h4{margin:0 0 calc(18*var(--u));font:600 13px 'Poppins';letter-spacing:.16em;text-transform:uppercase;color:var(--mg)}
+.obox ul{list-style:none;margin:0;padding:0}
+.obox li{display:flex;flex-direction:column;gap:2px;padding:12px 0;border-top:1px solid #E2E2E2}
+.obox li:first-child{border-top:0;padding-top:0}
+.obox li:last-child{padding-bottom:0}
+.obox b{font:600 22px/1.3 'Poppins'}
+.obox span{font-size:15px;color:var(--gr)}
+@media(max-width:900px){
+  .osh{margin-top:48px;gap:28px}
+  .olvl,.olvl[style*="--n:1"]{grid-template-columns:minmax(0,1fr);gap:12px;max-width:none}
+  .olvl+.olvl::before{left:24px;top:-28px;height:28px}
+  .obox{padding:20px 22px}
+  .obox b{font-size:19px}
+}
 </style>
 </head>
 <body class="intro">
@@ -480,9 +503,7 @@ body.navleave .brand{animation:navOut .45s ease forwards}
 
 <section class="upr" id="uprava">
   <div class="head"><div><p class="over">Uprava</p><h2 class="h">Organi upravljanja</h2></div></div>
-{% endraw %}{{ uprava | uprDirektor("bs") | safe }}{% raw %}  <div class="tlist">
-{% endraw %}{{ uprava.grupe | uprGrupe("bs") | safe }}{% raw %}</div>
-</section>
+{% endraw %}{{ uprava | uprDirektor("bs") | safe }}{% raw %}  {% endraw %}{{ uprava.shema | uprShema("bs") | safe }}{% raw %}</section>
 
 <section class="cta">
   <div><p class="over w">Karijere</p><h2 class="h">Postanite<br>dio tima</h2></div>

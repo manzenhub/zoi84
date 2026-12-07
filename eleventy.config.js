@@ -118,11 +118,15 @@ ${bio.map((p) => `      <p class="bio">${esc(p)}</p>`).join("\n")}
   </div>
 `;
   });
-  cfg.addFilter("uprGrupe", (grupe, lang = "bs") => (grupe || []).filter((g) => g && (g.clanovi || []).some((c) => c && c.ime)).map((g) => {
+  // organizaciona shema: razine (odozgo prema dolje), u svakoj razini tijela s članovima
+  cfg.addFilter("uprShema", (shema, lang = "bs") => {
     const en = lang === "en";
-    const li = (g.clanovi || []).filter((c) => c && c.ime).map((c) => `      <li><b>${esc(c.ime)}</b><span>${esc((en && c.funkcija_en) || c.funkcija || "")}</span></li>`).join("\n");
-    return `  <div class="tgrp">\n    <h4>${esc((en && g.naziv_en) || g.naziv || "")}</h4>\n    <ul>\n${li}\n    </ul>\n  </div>\n`;
-  }).join(""));
+    const rows = (shema || []).map((r) => (r && r.tijela || []).filter((t) => t && t.naziv)).filter((t) => t.length);
+    return `  <div class="osh">\n` + rows.map((tijela) => `    <div class="olvl" style="--n:${tijela.length}">\n` + tijela.map((t) => {
+      const li = (t.clanovi || []).filter((c) => c && c.ime).map((c) => `<li><b>${esc(c.ime)}</b><span>${esc((en && c.funkcija_en) || c.funkcija || "")}</span></li>`).join("");
+      return `      <div class="obox${li ? "" : " top"}"><h4>${esc((en && t.naziv_en) || t.naziv)}</h4>${li ? `<ul>${li}</ul>` : ""}</div>\n`;
+    }).join("") + `    </div>\n`).join("") + `  </div>\n`;
+  });
 
   // --- zaštita ličnih podataka ---
   cfg.addFilter("bsDatum", (d) => bsDate(d));
