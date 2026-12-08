@@ -8,7 +8,8 @@ function is_https(): bool {
 
 function start_session(): void {
     session_name('zoiadmin');
-    session_set_cookie_params(['lifetime' => 0, 'path' => '/admin/', 'secure' => is_https(), 'httponly' => true, 'samesite' => 'Strict']);
+    if (PHP_VERSION_ID >= 70300) session_set_cookie_params(['lifetime' => 0, 'path' => '/admin/', 'secure' => is_https(), 'httponly' => true, 'samesite' => 'Strict']);
+    else session_set_cookie_params(0, '/admin/; samesite=Strict', '', is_https(), true);   // PHP 7.2
     ini_set('session.use_strict_mode', '1');
     ini_set('session.use_only_cookies', '1');
     session_start();
@@ -34,7 +35,14 @@ function current_user(): ?array {
 }
 
 function csrf_field(): string { return '<input type="hidden" name="csrf" value="' . e($_SESSION['csrf']) . '">'; }
+function ini_bytes(string $v): int {
+    $n = (int) $v; $u = strtolower(substr(trim($v), -1));
+    return $u === 'g' ? $n << 30 : ($u === 'm' ? $n << 20 : ($u === 'k' ? $n << 10 : $n));
+}
 function check_csrf(): void {
+    // prevelik zahtjev: PHP odbaci cijelu formu, pa javi jasnu poruku umjesto greške o sigurnosti
+    $len = (int) ($_SERVER['CONTENT_LENGTH'] ?? 0); $max = ini_bytes((string) ini_get('post_max_size'));
+    if ($max > 0 && $len > $max) { http_response_code(413); exit('Fajlovi su preveliki za server (najviše ' . e(ini_get('post_max_size')) . ' po spremanju). Vratite se nazad i dodajte manje fajlova odjednom.'); }
     if (!hash_equals($_SESSION['csrf'] ?? '', (string) ($_POST['csrf'] ?? ''))) { http_response_code(400); exit('Sigurnosna provjera nije prošla. Osvježite stranicu i pokušajte ponovo.'); }
 }
 
@@ -42,12 +50,12 @@ function check_csrf(): void {
 function client_ip(): string { return (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0'); }
 function login_blocked(): bool {
     $a = db_load('_login', []); $ip = hash('sha256', client_ip());
-    $recent = array_filter($a[$ip] ?? [], fn($t) => $t > time() - 900);
+    $recent = array_filter($a[$ip] ?? [], function ($t) { return $t > time() - 900; });
     return count($recent) >= 5;
 }
 function login_failed(): void {
     $a = db_load('_login', []); $ip = hash('sha256', client_ip());
-    foreach ($a as $k => $ts) { $a[$k] = array_values(array_filter($ts, fn($t) => $t > time() - 900)); if (!$a[$k]) unset($a[$k]); }
+    foreach ($a as $k => $ts) { $a[$k] = array_values(array_filter($ts, function ($t) { return $t > time() - 900; })); if (!$a[$k]) unset($a[$k]); }
     $a[$ip][] = time();
     db_save('_login', $a, false);
 }

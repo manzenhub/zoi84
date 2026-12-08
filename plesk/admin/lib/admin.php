@@ -65,7 +65,8 @@ function slugify(string $s, int $max = 60): string {
 /* ---------- upload ---------- */
 function handle_upload(array $f, string $section): ?string {
     if (($f['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) return null;
-    if ($f['error'] !== UPLOAD_ERR_OK) throw new RuntimeException('Upload nije uspio (fajl je možda prevelik).');
+    if (in_array($f['error'], [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) throw new RuntimeException('Fajl „' . e($f['name']) . '“ je veći od dozvoljenih ' . e(ini_get('upload_max_filesize')) . ' na serveru.');
+    if ($f['error'] !== UPLOAD_ERR_OK) throw new RuntimeException('Upload nije uspio.');
     if ($f['size'] > UPLOAD_MAX) throw new RuntimeException('Fajl je veći od 30 MB.');
     $ext = strtolower(pathinfo($f['name'], PATHINFO_EXTENSION));
     if (!in_array($ext, UPLOAD_EXT, true)) throw new RuntimeException('Ova vrsta fajla nije dozvoljena: .' . e($ext));
@@ -161,7 +162,7 @@ function field_html(array $f, array $item, string $section): string {
 function file_input(string $keepName, string $fileName, string $cur): string {
     $h = '<div class="fi">';
     if ($cur) $h .= '<a href="' . e(file_url($cur)) . '" target="_blank" rel="noopener">' . e(basename($cur)) . '</a>';
-    return $h . '<input type="hidden" name="' . $keepName . '" value="' . e($cur) . '"><input type="file" name="' . $fileName . '" accept=".' . implode(',.', UPLOAD_EXT) . '"></div>';
+    return $h . '<input type="hidden" name="' . $keepName . '" value="' . e($cur) . '"><input type="file" name="' . $fileName . '" accept=".' . implode(',.', UPLOAD_EXT) . '"><small>Najviše ' . e(ini_get('upload_max_filesize')) . ' po fajlu.</small></div>';
 }
 
 /* ---------- spremanje stavke iz forme ---------- */
@@ -227,7 +228,7 @@ function text_to_shema(string $txt): array {
         foreach (explode("\n", $lvl) as $line) {
             $line = trim($line);
             if ($line === '') continue;
-            if (str_starts_with($line, '#')) {
+            if (substr($line, 0, 1) === '#') {
                 if ($cur) $tijela[] = $cur;
                 $p = array_map('trim', explode('|', ltrim($line, "# ")));
                 $cur = ['naziv' => $p[0], 'naziv_en' => $p[1] ?? '', 'clanovi' => []];

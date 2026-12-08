@@ -61,7 +61,7 @@ function iso_day($d): string { $t = strtotime((string) $d); return $t ? date('Y-
 function year_of($d): int { $t = strtotime((string) $d); return $t ? (int) date('Y', $t) : 0; }
 
 function by_date_desc(array $a): array {
-    usort($a, fn($x, $y) => strcmp((string) ($y['date'] ?? ''), (string) ($x['date'] ?? '')));
+    usort($a, function ($x, $y) { return strcmp((string) ($y['date'] ?? ''), (string) ($x['date'] ?? '')); });
     return $a;
 }
 
@@ -120,7 +120,7 @@ function news_json(array $db, int $n): string {
 function news_chips(array $db): string {
     $list = $db['novosti']; $o = '';
     foreach ([['all', 'Sve'], ['novost', 'Novosti'], ['oglas', 'Oglasi'], ['nabavka', 'Javne nabavke'], ['akti', 'Akti']] as [$k, $l]) {
-        $c = $k === 'all' ? count($list) : count(array_filter($list, fn($i) => $i['vrsta'] === $k));
+        $c = $k === 'all' ? count($list) : count(array_filter($list, function ($i) use ($k) { return $i['vrsta'] === $k; }));
         $o .= '<button class="chip' . ($k === 'all' ? ' on' : '') . '" type="button" data-f="' . $k . '" aria-pressed="' . ($k === 'all' ? 'true' : 'false') . '">' . $l . '<span>' . $c . '</span></button>';
     }
     return $o;
@@ -162,13 +162,13 @@ function nat_cards(array $db): string {
 
 /* ---------- dokumenti ---------- */
 function doc_files(array $i): array {
-    $files = array_values(array_filter($i['fajlovi'] ?? [], fn($f) => !empty($f['fajl'])));
+    $files = array_values(array_filter($i['fajlovi'] ?? [], function ($f) { return !empty($f['fajl']); }));
     if (!$files) return [['naziv' => $i['title'], 'fajl' => '', 'tip' => $i['tip'] ?? 'PDF', 'velicina' => $i['velicina'] ?? '']];
-    return array_map(fn($f) => ['naziv' => ($f['naziv'] ?? '') !== '' ? $f['naziv']
-        : (count($files) > 1 ? preg_replace('/[-_]+/', ' ', pathinfo($f['fajl'], PATHINFO_FILENAME)) : $i['title']), 'fajl' => $f['fajl']], $files);
+    return array_map(function ($f) use ($files, $i) { return ['naziv' => ($f['naziv'] ?? '') !== '' ? $f['naziv']
+        : (count($files) > 1 ? preg_replace('/[-_]+/', ' ', pathinfo($f['fajl'], PATHINFO_FILENAME)) : $i['title']), 'fajl' => $f['fajl']]; }, $files);
 }
-function docs_in(array $db, string $cat): array { return array_values(array_filter(by_date_desc($db['dokumenti']), fn($i) => $i['kategorija'] === $cat)); }
-function n_files(array $list): int { return array_sum(array_map(fn($i) => count(doc_files($i)), $list)); }
+function docs_in(array $db, string $cat): array { return array_values(array_filter(by_date_desc($db['dokumenti']), function ($i) use ($cat) { return $i['kategorija'] === $cat; })); }
+function n_files(array $list): int { return array_sum(array_map(function ($i) { return count(doc_files($i)); }, $list)); }
 function doc_count(array $db): int { return n_files($db['dokumenti']); }
 function doc_side(array $db): string {
     $o = '';
@@ -176,9 +176,9 @@ function doc_side(array $db): string {
     return $o;
 }
 function doc_years(array $db): string {
-    $y = array_unique(array_map(fn($i) => year_of($i['date']), $db['dokumenti']));
+    $y = array_unique(array_map(function ($i) { return year_of($i['date']); }, $db['dokumenti']));
     rsort($y);
-    return implode('', array_map(fn($v) => '<option value="' . $v . '">' . $v . '.</option>', array_filter($y)));
+    return implode('', array_map(function ($v) { return '<option value="' . $v . '">' . $v . '.</option>'; }, array_filter($y)));
 }
 function doc_sections(array $db): string {
     $o = '';
@@ -199,8 +199,8 @@ function doc_sections(array $db): string {
 
 /* ---------- O nama ---------- */
 function inv_items(array $db, string $centar, string $lang): string {
-    $l = array_values(array_filter($db['ulaganja'], fn($i) => ($i['centar'] ?? '') === $centar));
-    usort($l, fn($a, $b) => ((int) $b['godina'] <=> (int) $a['godina']) ?: (((int) ($a['redoslijed'] ?? 99)) <=> ((int) ($b['redoslijed'] ?? 99))));
+    $l = array_values(array_filter($db['ulaganja'], function ($i) use ($centar) { return ($i['centar'] ?? '') === $centar; }));
+    usort($l, function ($a, $b) { return ((int) $b['godina'] <=> (int) $a['godina']) ?: (((int) ($a['redoslijed'] ?? 99)) <=> ((int) ($b['redoslijed'] ?? 99))); });
     $o = '';
     foreach ($l as $n => $x) {
         $h = ($lang === 'en' && !empty($x['title_en'])) ? $x['title_en'] : $x['title'];
@@ -217,12 +217,12 @@ function upr_direktor(array $db, string $lang): string {
     $ps = array_values(array_filter(array_map('trim', preg_split('/\n\s*\n/', (string) $bio))));
     $img = !empty($d['foto']) ? '<img src="' . e(preg_match('~^(/|https?:)~', $d['foto']) ? file_url($d['foto']) : $d['foto']) . '" alt="' . e(($d['ime'] ?? '') . ', ' . $fn) . '" onerror="this.remove()">' : '';
     return "  <div class=\"uhead\">\n    <div class=\"ph\">$img</div>\n    <div class=\"ubio\">\n      <h3 class=\"unm\">" . e($d['ime'] ?? '') . "</h3>\n      <small>" . e($fn) . "</small>\n"
-        . implode("\n", array_map(fn($p) => '      <p class="bio">' . e($p) . '</p>', $ps)) . "\n    </div>\n  </div>\n";
+        . implode("\n", array_map(function ($p) { return '      <p class="bio">' . e($p) . '</p>'; }, $ps)) . "\n    </div>\n  </div>\n";
 }
 function upr_shema(array $db, string $lang): string {
     $en = $lang === 'en'; $o = "  <div class=\"osh\">\n";
     foreach ($db['uprava']['shema'] ?? [] as $r) {
-        $t = array_values(array_filter($r['tijela'] ?? [], fn($x) => !empty($x['naziv'])));
+        $t = array_values(array_filter($r['tijela'] ?? [], function ($x) { return !empty($x['naziv']); }));
         if (!$t) continue;
         $o .= '    <div class="olvl" style="--n:' . count($t) . "\">\n";
         foreach ($t as $b) {
@@ -239,7 +239,7 @@ function upr_shema(array $db, string $lang): string {
 /* ---------- zaštita ličnih podataka ---------- */
 function priv_sorted(array $db): array {
     $l = $db['privatnost'];
-    usort($l, fn($a, $b) => ((int) ($a['redoslijed'] ?? 99)) <=> ((int) ($b['redoslijed'] ?? 99)));
+    usort($l, function ($a, $b) { return ((int) ($a['redoslijed'] ?? 99)) <=> ((int) ($b['redoslijed'] ?? 99)); });
     return $l;
 }
 function priv_items(array $db): string {
@@ -297,7 +297,7 @@ function build_all(): array {
 function sitemap(array $files): string {
     $base = rtrim((string) (db_load('postavke', [])['adresa'] ?? 'https://zoi84.ba'), '/');
     $x = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
-    foreach ($files as $f) if (str_ends_with($f, '.html') && $f !== '404.html')
+    foreach ($files as $f) if (substr($f, -5) === '.html' && $f !== '404.html')
         $x .= '  <url><loc>' . e($base . '/' . ($f === 'index.html' ? '' : $f)) . "</loc></url>\n";
     return $x . "</urlset>\n";
 }
