@@ -1,3 +1,6 @@
 node_modules/
 _site/
 .DS_Store
+plesk/admin/config.php
+plesk/admin/data/_*.json.php
+plesk/admin/data/history/

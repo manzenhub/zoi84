@@ -1,0 +1,31 @@
+# zoi84.ba – Apache (Plesk)
+Options -Indexes
+DirectoryIndex index.html index.php
+AddDefaultCharset UTF-8
+ErrorDocument 404 /404.html
+
+# HTTPS i bez "www" (uključiti kad SSL radi na domeni)
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 301 preusmjerenja sa starog WordPress weba dodaju se ovdje prije prelaska, npr.:
+Redirect 301 /natjecaji.html /konkursi.html
+# Redirect 301 /o-nama/ /o-nama.html
+# Stari PDF-ovi ostaju na istoj adresi: zadržati folder /wp-content/uploads/ na serveru.
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+# interni fajlovi
+<FilesMatch "^(UPUTSTVO\.md|build-cli\.php|config(\.example)?\.php)$">
+  Require all denied
+</FilesMatch>
